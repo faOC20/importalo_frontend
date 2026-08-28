@@ -6,7 +6,7 @@ export default function FieldMappingModal({ columns, onConfirm, onClose }) {
   const [mappings, setMappings] = useState(() => {
     const m = {};
     columns.forEach(col => {
-      if (col !== 'Lead Name' && col !== 'Phone Number') {
+      if (col !== 'Lead Name' && col !== 'Phone Number' && col !== 'Work email') {
         m[col] = '';
       }
     });
@@ -28,8 +28,8 @@ export default function FieldMappingModal({ columns, onConfirm, onClose }) {
     onConfirm(cleanMap, pipelineId.trim(), statusId.trim());
   };
 
-  const autoCols = columns.filter(c => c === 'Lead Name' || c === 'Phone Number');
-  const manualCols = columns.filter(c => c !== 'Lead Name' && c !== 'Phone Number');
+  const autoCols = columns.filter(c => c === 'Lead Name' || c === 'Phone Number' || c === 'Work email');
+  const manualCols = columns.filter(c => c !== 'Lead Name' && c !== 'Phone Number' && c !== 'Work email');
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -84,7 +84,7 @@ export default function FieldMappingModal({ columns, onConfirm, onClose }) {
                   <div className="mapping-col-name">{col}</div>
                   <div className="mapping-col-arrow">→</div>
                   <span className="mapping-badge">
-                    {col === 'Lead Name' ? 'Lead name + Contact name' : 'Contact phone'}
+                    {col === 'Lead Name' ? 'Lead name + Contact name' : col === 'Phone Number' ? 'Contact phone' : 'Contact email'}
                   </span>
                 </div>
               ))}
